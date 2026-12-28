@@ -1,0 +1,137 @@
+name: ${name}
+main: ${group}.chunky.ChunkyNukkitX
+version: "${version}"
+api: "3.0.8"
+load: POSTWORLD
+author: ${author}
+authors: [${author}]
+description: ${description}
+website: ${github}
+commands:
+  chunky:
+    description: Generates chunks
+    aliases: [cy]
+    usage: /chunky
+    permission: chunky.command
+permissions:
+  chunky.command:
+    default: op
+  chunky.command.border:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.cancel:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.center:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.confirm:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.continue:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.corners:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.debug:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.help:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.limit:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.pattern:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.pause:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.progress:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.quiet:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.radius:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.reload:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.selection:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.shape:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.silent:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.spawn:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.start:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.trim:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.worldborder:
+    default: op
+    children:
+      chunky.command: true
+  chunky.command.world:
+    default: op
+    children:
+      chunky.command: true
+  chunky.chunky:
+    default: false
+    children:
+      chunky.command: true
+      chunky.command.border: true
+      chunky.command.cancel: true
+      chunky.command.center: true
+      chunky.command.confirm: true
+      chunky.command.continue: true
+      chunky.command.corners: true
+      chunky.command.debug: true
+      chunky.command.help: true
+      chunky.command.limit: true
+      chunky.command.pattern: true
+      chunky.command.pause: true
+      chunky.command.progress: true
+      chunky.command.quiet: true
+      chunky.command.radius: true
+      chunky.command.reload: true
+      chunky.command.selection: true
+      chunky.command.shape: true
+      chunky.command.silent: true
+      chunky.command.spawn: true
+      chunky.command.start: true
+      chunky.command.trim: true
+      chunky.command.worldborder: true
+      chunky.command.world: true
