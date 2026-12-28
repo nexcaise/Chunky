@@ -1,21 +1,20 @@
 package org.popcraft.chunky.platform;
 
 import org.popcraft.chunky.platform.util.Location;
-import org.powernukkitx.Player;
 
 import java.util.UUID;
 
 import static org.popcraft.chunky.util.Translator.translateKey;
 
 public class NukkitXPlayer extends NukkitXSender implements Player {
-    private final Player player;
+    private final org.powernukkitx.Player player;
 
-    public NukkitXPlayer(final Player player) {
+    public NukkitXPlayer(final org.powernukkitx.Player player) {
         super(player);
         this.player = player;
     }
 
-    public Player getPlayer() {
+    public org.powernukkitx.Player getPlayer() {
         return player;
     }
 
