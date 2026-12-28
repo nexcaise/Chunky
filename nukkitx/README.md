@@ -10,8 +10,11 @@ PowerNukkitX-specific platform implementation.
 - PowerNukkitX `org.powernukkitx` package (2.x / 3.x API).
 - Java 21 (the minimum required by PowerNukkitX). The module is compiled to Java 21 bytecode
   even though the rest of the repository builds with a newer toolchain.
-- The server dependency is declared in `gradle/libs.versions.toml` as
-  `org.powernukkitx:server` and resolved from the official PowerNukkitX repositories.
+- The PowerNukkitX server API is fetched at build time from the **GitHub release asset**
+  (`PowerNukkitX/PowerNukkitX` release `3.0.8`) and used as a `compileOnly` dependency. This
+  avoids the official `repo.powernukkitx.org` maven repository, which is not reliably reachable
+  from CI (and whose jitpack build is currently broken). The jar is provided by the server at
+  runtime and is not bundled into the plugin.
 
 ## Building
 

@@ -1,11 +1,33 @@
-repositories {
-    // PowerNukkitX official repository
-    maven("https://repo.powernukkitx.org/releases")
+import java.net.HttpURLConnection
+import java.net.URL
+
+// The official PowerNukkitX maven repository (repo.powernukkitx.org) is not reliably reachable
+// from CI, and the jitpack build is broken, so the server API is fetched from the GitHub release
+// asset instead (github.com is always reachable). The jar is used compile-only: it is provided by
+// the server at runtime and is not bundled into the plugin.
+val pnxVersion = "3.0.8"
+val pnxServerJar = layout.buildDirectory.file("pnx/powernukkitx-$pnxVersion.jar")
+
+val downloadPnxServer by tasks.registering {
+    description = "Downloads the PowerNukkitX server jar (compile-only API)."
+    val target = pnxServerJar.get().asFile
+    outputs.file(target)
+    onlyIf { !target.exists() || target.length() <= 0L }
+    doLast {
+        target.parentFile.mkdirs()
+        val url = URL("https://github.com/PowerNukkitX/PowerNukkitX/releases/download/$pnxVersion/powernukkitx.jar")
+        val connection = (url.openConnection() as HttpURLConnection)
+        connection.setRequestProperty("User-Agent", "Chunky-Gradle")
+        connection.instanceFollowRedirects = true
+        connection.inputStream.use { input ->
+            target.outputStream().use { output -> input.copyTo(output) }
+        }
+        check(target.length() > 0L) { "Downloaded PowerNukkitX jar is empty: $target" }
+    }
 }
 
 dependencies {
-    // PowerNukkitX server API (provided at runtime by the server itself)
-    compileOnly(libs.powernukkitx.server)
+    compileOnly(files(pnxServerJar).builtBy(downloadPnxServer))
     implementation(project(":chunky-common"))
 }
 
