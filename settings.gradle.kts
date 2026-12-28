@@ -26,7 +26,8 @@ sequenceOf(
     "fabric",
     "forge",
     "neoforge",
-    "sponge"
+    "sponge",
+    "nukkitx"
 ).forEach {
     include("${rootProject.name}-$it")
     project(":${rootProject.name}-$it").projectDir = file(it)

@@ -49,3 +49,8 @@ jobs:
         with:
           path: "sponge/build/libs/Chunky-*.jar"
           archive: false
+      - name: Upload NukkitX
+        uses: actions/upload-artifact@v7
+        with:
+          path: "nukkitx/build/libs/Chunky-*.jar"
+          archive: false

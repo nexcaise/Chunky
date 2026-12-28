@@ -30,6 +30,8 @@ neoforge = "26.4.0.16-beta"
 # sponge
 sponge-api = "12.0.0"
 annotations = "24.1.0"
+# nukkitx
+powernukkitx = "3.0.8"
 
 [libraries]
 # common
@@ -56,6 +58,8 @@ mixinextras-common = { module = "io.github.llamalad7:mixinextras-common", versio
 neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
 # sponge
 annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+# nukkitx
+powernukkitx-server = { module = "org.powernukkitx:server", version.ref = "powernukkitx" }
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
